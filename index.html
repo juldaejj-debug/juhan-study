@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="description" content="주한이의 일일 학습 관리 앱 - 데일리 공부량 입력, 진행 현황, 교재 관리, 시험 대비">
+  <meta name="theme-color" content="#0B0D1A">
+  <title>📚 주한이 공부 관리</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══ Header ═══ -->
+  <header class="app-header">
+    <div class="app-logo">
+      <span>📚</span>
+      주한이 공부
+    </div>
+    <div class="header-actions">
+      <button class="header-btn" onclick="exportData()" title="데이터 내보내기">💾</button>
+      <button class="header-btn" onclick="document.getElementById('importFile').click()" title="데이터 가져오기">📂</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+    </div>
+  </header>
+
+  <!-- ═══ Toast Container ═══ -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ═══ Main Content ═══ -->
+  <main class="app-content">
+
+    <!-- ── 1. Dashboard ── -->
+    <div class="page active" id="page-dashboard"></div>
+
+    <!-- ── 2. Daily Input ── -->
+    <div class="page" id="page-daily"></div>
+
+    <!-- ── 3. Progress Tracker ── -->
+    <div class="page" id="page-progress"></div>
+
+    <!-- ── 4. Textbooks ── -->
+    <div class="page" id="page-textbooks"></div>
+
+    <!-- ── 5. Exam ── -->
+    <div class="page" id="page-exam"></div>
+
+    <!-- ── 6. Stats & Report ── -->
+    <div class="page" id="page-stats"></div>
+
+    <!-- ── 7. Badges ── -->
+    <div class="page" id="page-badges"></div>
+
+  </main>
+
+  <!-- ═══ Save FAB (on Daily Input page) ═══ -->
+  <div class="save-indicator" id="saveFab" style="display:none;">
+    <button class="save-btn" onclick="saveDailyRecord()" title="저장">💾</button>
+  </div>
+
+  <!-- ═══ Bottom Navigation ═══ -->
+  <nav class="bottom-nav">
+    <div class="nav-item active" onclick="navigate('dashboard')">
+      <span class="nav-icon">📊</span>
+      <span class="nav-label">대시보드</span>
+    </div>
+    <div class="nav-item" onclick="navigate('daily')">
+      <span class="nav-icon">✏️</span>
+      <span class="nav-label">일일입력</span>
+    </div>
+    <div class="nav-item" onclick="navigate('progress')">
+      <span class="nav-icon">📈</span>
+      <span class="nav-label">현황</span>
+    </div>
+    <div class="nav-item" onclick="navigate('textbooks')">
+      <span class="nav-icon">📕</span>
+      <span class="nav-label">교재</span>
+    </div>
+    <div class="nav-item" onclick="navigate('exam')">
+      <span class="nav-icon">🎯</span>
+      <span class="nav-label">시험</span>
+    </div>
+    <div class="nav-item" onclick="navigate('stats')">
+      <span class="nav-icon">📊</span>
+      <span class="nav-label">통계</span>
+    </div>
+    <div class="nav-item" onclick="navigate('badges')">
+      <span class="nav-icon">🏆</span>
+      <span class="nav-label">뱃지</span>
+    </div>
+  </nav>
+
+  <!-- ═══ Modal Overlay ═══ -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal" id="modalContent" onclick="event.stopPropagation()"></div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
+  
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
