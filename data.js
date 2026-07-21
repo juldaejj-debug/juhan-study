@@ -10,13 +10,13 @@ const STUDENT = {
 };
 
 const SUBJECTS = [
-  { id: "math",    name: "공통수학Ⅱ",  emoji: "📚", color: "#6C9FFF", colorDark: "#3A6FD8", gradient: "linear-gradient(135deg, #6C9FFF, #3A6FD8)" },
-  { id: "english", name: "공통영어Ⅱ",  emoji: "🏠", color: "#5BE0A8", colorDark: "#2EAD7A", gradient: "linear-gradient(135deg, #5BE0A8, #2EAD7A)" },
-  { id: "korean",  name: "공통국어Ⅱ",  emoji: "📕", color: "#C77DFF", colorDark: "#9B4DCA", gradient: "linear-gradient(135deg, #C77DFF, #9B4DCA)" },
-  { id: "science", name: "통합과학Ⅱ",  emoji: "💪", color: "#FFD66B", colorDark: "#E0AD00", gradient: "linear-gradient(135deg, #FFD66B, #E0AD00)" },
-  { id: "social",  name: "통합사회Ⅱ",  emoji: "🌏", color: "#FF9F6C", colorDark: "#D97030", gradient: "linear-gradient(135deg, #FF9F6C, #D97030)" },
-  { id: "history", name: "한국사",      emoji: "🏛️", color: "#FF6B8A", colorDark: "#D63B5E", gradient: "linear-gradient(135deg, #FF6B8A, #D63B5E)" },
-  { id: "chinese", name: "중국어",      emoji: "🚨", color: "#FF8ED4", colorDark: "#D45CA3", gradient: "linear-gradient(135deg, #FF8ED4, #D45CA3)" }
+  { id: "math",    name: "공통수학Ⅱ",  emoji: "📚", color: "#6C9FFF", colorDark: "#3A6FD8", gradient: "linear-gradient(135deg, #6C9FFF, #3A6FD8)", nudge: "해설지 밀봉 + 연습장 반접기 (수식 끝장 복습)" },
+  { id: "english", name: "공통영어Ⅱ",  emoji: "🏠", color: "#5BE0A8", colorDark: "#2EAD7A", gradient: "linear-gradient(135deg, #5BE0A8, #2EAD7A)", nudge: "타이머 2분 세팅 + 지문당 한 줄 요약 (소재/주제어)" },
+  { id: "korean",  name: "공통국어Ⅱ",  emoji: "📕", color: "#C77DFF", colorDark: "#9B4DCA", gradient: "linear-gradient(135deg, #C77DFF, #9B4DCA)", nudge: "지문 한 줄 원리 요약 + 3단계 논리 노트 작성" },
+  { id: "science", name: "통합과학Ⅱ",  emoji: "💪", color: "#FFD66B", colorDark: "#E0AD00", gradient: "linear-gradient(135deg, #FFD66B, #E0AD00)", nudge: "오류 문항 자력 완출 + 그래프 변수 기호 도해" },
+  { id: "social",  name: "통합사회Ⅱ",  emoji: "🌏", color: "#FF9F6C", colorDark: "#D97030", gradient: "linear-gradient(135deg, #FF9F6C, #D97030)", nudge: "교과서 본문 끊어 읽기(/) + 5지선다 오류 고치기" },
+  { id: "history", name: "한국사",      emoji: "🏛️", color: "#FF6B8A", colorDark: "#D63B5E", gradient: "linear-gradient(135deg, #FF6B8A, #D63B5E)", nudge: "이동 완료 후 5분 전 착석 및 스톱워치 대기" },
+  { id: "chinese", name: "중국어",      emoji: "🚨", color: "#FF8ED4", colorDark: "#D45CA3", gradient: "linear-gradient(135deg, #FF8ED4, #D45CA3)", nudge: "핵심 어법 마킹 + 조건 기호 누락 차단" }
 ];
 
 // 과목별 일일 체크리스트 항목 템플릿

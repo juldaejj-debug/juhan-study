@@ -461,6 +461,9 @@ function renderDailyInput() {
         <span class="arrow">▼</span>
       </div>
       <div class="subject-accordion-body">
+        ${subj.nudge ? `<div style="font-size:0.75rem;color:var(--text-accent);background:rgba(167,139,250,0.1);padding:8px 12px;border-radius:var(--radius-sm);margin-bottom:12px;display:flex;gap:6px;align-items:flex-start;">
+          <span>💡</span><span><strong>실전 지침:</strong> ${subj.nudge}</span>
+        </div>` : ''}
         <div class="checklist-items">`;
 
     for (const item of items) {
@@ -487,6 +490,34 @@ function renderDailyInput() {
     html += `</div></div></div>`;
   }
 
+  // 3 Essential Checklists for today's pledge
+  const chk1 = record.pledge && record.pledge[0] ? 'checked' : '';
+  const chk2 = record.pledge && record.pledge[1] ? 'checked' : '';
+  const chk3 = record.pledge && record.pledge[2] ? 'checked' : '';
+
+  html += `
+  <div class="card" style="margin-top:24px;border:1px solid var(--color-primary);background:rgba(167,139,250,0.03);">
+    <div class="section-title" style="margin-bottom:12px;display:flex;align-items:center;gap:6px;">
+      🔥 오늘의 실천 서약 <span style="font-size:0.7rem;color:var(--color-danger);">(필수)</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <label style="display:flex;gap:10px;align-items:flex-start;font-size:0.8rem;color:var(--text-secondary);cursor:pointer;">
+        <input type="checkbox" id="pledge0" style="margin-top:2px;accent-color:var(--color-primary);" ${chk1} onchange="onInputChange()">
+        <span style="line-height:1.4;">연습장을 세로로 접어 줄 맞춰 식을 전개하고, <strong>계산 실수를 꼼꼼히 역추적</strong>했는가?</span>
+      </label>
+      <label style="display:flex;gap:10px;align-items:flex-start;font-size:0.8rem;color:var(--text-secondary);cursor:pointer;">
+        <input type="checkbox" id="pledge1" style="margin-top:2px;accent-color:var(--color-primary);" ${chk2} onchange="onInputChange()">
+        <span style="line-height:1.4;">모르는 문제가 나와도 <strong>해설지에 의존하지 않고 끝까지 자력으로</strong> 물고 늘어졌는가?</span>
+      </label>
+      <label style="display:flex;gap:10px;align-items:flex-start;font-size:0.8rem;color:var(--text-secondary);cursor:pointer;">
+        <input type="checkbox" id="pledge2" style="margin-top:2px;accent-color:var(--color-primary);" ${chk3} onchange="onInputChange()">
+        <span style="line-height:1.4;"><strong>이동 후 5분 전 착석 및 스톱워치 대기(마인드셋)</strong>를 철저히 지켰는가?</span>
+      </label>
+    </div>
+  </div>
+  <div style="height:80px;"></div> <!-- space for FAB -->
+  `;
+
   el.innerHTML = html;
 }
 
@@ -511,9 +542,24 @@ function onInputChange() {
 }
 
 function saveDailyRecord() {
+  const p0 = document.getElementById('pledge0');
+  const p1 = document.getElementById('pledge1');
+  const p2 = document.getElementById('pledge2');
+  
+  if (p0 && p1 && p2) {
+    if (!p0.checked || !p1.checked || !p2.checked) {
+      alert('오늘의 실천 서약(필수) 3가지를 모두 달성하고 체크해야 저장할 수 있습니다!');
+      return;
+    }
+  }
+
   const ds = dateStr(State.selectedDate);
   if (!State.dailyRecords[ds]) State.dailyRecords[ds] = {};
   const record = State.dailyRecords[ds];
+  
+  if (p0) {
+    record.pledge = [p0.checked, p1.checked, p2.checked];
+  }
 
   // Gather inputs
   document.querySelectorAll('.checklist-input').forEach(input => {
