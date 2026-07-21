@@ -154,15 +154,18 @@ const EXAM_SCHEDULE = [
   { id: "final2", name: "2학기 기말고사", startDate: "2026-12-01", endDate: "2026-12-03", type: "final" }
 ];
 
-// 주요 일정 (캘린더 이벤트)
+// 주요 일정 (캘린더 이벤트 - 기본 학사일정)
 const CALENDAR_EVENTS = [
-  { date: "2026-08-18", label: "🏫 2학기 공식 개학", type: "school" },
-  { date: "2026-08-14", label: "📚 선행 인강 1차 종강", type: "study" },
-  { date: "2026-08-17", label: "📚 선행교재 오답종결 / 전과목 인강 완강", type: "study" },
-  { date: "2026-08-22", label: "🧪 월별평가 수학", type: "test" },
-  { date: "2026-08-27", label: "📝 중간대비 시작 / 🚨 중국어 시작", type: "study" },
-  { date: "2026-09-24", label: "📝 시험 4주 전(D-30) 진입 / 기출족보 개시", type: "exam_prep" },
-  { date: "2026-09-28", label: "📝 시험 1주 전 파이널 진입", type: "exam_prep" }
+  { id: 'ev_0324', date: "2026-03-24", label: "📝 전국연합학력평가 (1~3학년)", type: "exam" },
+  { id: 'ev_0428', date: "2026-04-28", label: "🎯 1학기 중간고사 시작 (예정)", type: "exam" },
+  { id: 'ev_0604', date: "2026-06-04", label: "📝 대수능모의평가 / 학력평가", type: "exam" },
+  { id: 'ev_0701', date: "2026-07-01", label: "🎯 1학기 기말고사 시작 (예정)", type: "exam" },
+  { id: 'ev_0717', date: "2026-07-17", label: "🌴 1학기 여름방학식", type: "school" },
+  { id: 'ev_0818', date: "2026-08-18", label: "🏫 2학기 개학일", type: "school" },
+  { id: 'ev_0902', date: "2026-09-02", label: "📝 대수능모의평가 / 학력평가", type: "exam" },
+  { id: 'ev_1013', date: "2026-10-13", label: "🎯 2학기 중간고사 시작 (예정)", type: "exam" },
+  { id: 'ev_1112', date: "2026-11-12", label: "🚨 2027학년도 대학수학능력시험", type: "exam" },
+  { id: 'ev_1210', date: "2026-12-10", label: "🎯 2학기 기말고사 시작 (예정)", type: "exam" }
 ];
 
 // 과목별 분석 데이터 (엑셀 기반, 읽기 전용)

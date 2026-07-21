@@ -311,18 +311,27 @@ function renderDashboard() {
 
   // Upcoming events
   const upcoming = getUpcomingEvents(today, 5);
+  html += `<div style="margin-top:20px; display:flex; justify-content:space-between; align-items:center;">
+    <div class="section-title" style="margin:0;">📌 다가오는 일정</div>
+    <button class="btn btn-primary btn-sm" onclick="showAddEventModal()">+ 일정 추가</button>
+  </div>`;
+  
   if (upcoming.length > 0) {
-    html += `<div style="margin-top:20px;" class="section-title">📌 다가오는 일정</div>`;
-    html += `<div class="card">`;
+    html += `<div class="card" style="margin-top:12px;">`;
     for (const ev of upcoming) {
       const dday = Math.ceil((new Date(ev.date) - today) / (1000*60*60*24));
+      const isCustom = ev.id && ev.id.startsWith('custom_');
+      
       html += `<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border-color);">
         <span style="font-size:0.72rem;padding:3px 8px;border-radius:var(--radius-full);background:rgba(167,139,250,0.12);color:var(--text-accent);font-weight:600;white-space:nowrap;">D${dday <= 0 ? '-Day' : '-'+dday}</span>
         <span style="font-size:0.82rem;flex:1;">${ev.label}</span>
         <span style="font-size:0.7rem;color:var(--text-tertiary);">${ev.date.slice(5)}</span>
+        ${isCustom ? `<button class="header-btn" style="color:var(--color-danger);font-size:0.8rem;padding:2px 6px;" onclick="deleteCustomEvent('${ev.id}')">✕</button>` : ''}
       </div>`;
     }
     html += `</div>`;
+  } else {
+    html += `<div class="card" style="margin-top:12px; text-align:center; color:var(--text-tertiary); padding:20px;">다가오는 일정이 없습니다.</div>`;
   }
 
   // Earned badges preview
@@ -359,7 +368,8 @@ function getSubjectSummary(date, subjectId) {
 function getUpcomingEvents(from, count) {
   const fromDate = new Date(from);
   fromDate.setHours(0,0,0,0);
-  return CALENDAR_EVENTS
+  const allEvents = [...CALENDAR_EVENTS, ...(State.customEvents || [])];
+  return allEvents
     .filter(e => new Date(e.date) >= fromDate)
     .sort((a,b) => new Date(a.date) - new Date(b.date))
     .slice(0, count);
@@ -1203,6 +1213,67 @@ function importData(event) {
   reader.readAsText(file);
   event.target.value = '';
 }
+
+// ─── Custom Event Management ───
+function showAddEventModal() {
+  const html = `
+    <div style="padding:20px;width:100%;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+        <h3 style="margin:0;font-size:1.1rem;">일정 추가하기</h3>
+        <button class="header-btn" onclick="closeModal()" style="font-size:1.2rem;">✕</button>
+      </div>
+      
+      <div style="margin-bottom:15px;">
+        <label style="display:block;margin-bottom:6px;font-size:0.8rem;color:var(--text-secondary);">날짜</label>
+        <input type="date" id="eventDate" class="edit-input" style="width:100%;" value="${dateStr(new Date())}">
+      </div>
+      
+      <div style="margin-bottom:15px;">
+        <label style="display:block;margin-bottom:6px;font-size:0.8rem;color:var(--text-secondary);">일정 아이콘 및 이름 (예: 📚 인강 1차 완강)</label>
+        <input type="text" id="eventName" class="edit-input" style="width:100%;" placeholder="예: 📚 선행교재 오답종결">
+      </div>
+      
+      <button class="btn btn-primary" style="width:100%;margin-top:10px;" onclick="saveCustomEvent()">저장하기</button>
+    </div>
+  `;
+  openModal(html);
+}
+
+function saveCustomEvent() {
+  const date = document.getElementById('eventDate').value;
+  const name = document.getElementById('eventName').value;
+  
+  if (!date || !name.trim()) {
+    alert('날짜와 일정 이름을 모두 입력해주세요.');
+    return;
+  }
+  
+  if (!State.customEvents) State.customEvents = [];
+  
+  const newEvent = {
+    id: 'custom_' + Date.now(),
+    date: date,
+    label: name.trim(),
+    type: 'custom'
+  };
+  
+  State.customEvents.push(newEvent);
+  saveState();
+  closeModal();
+  renderPage(State.currentPage);
+  showToast('새 일정이 추가되었습니다.', '✅');
+}
+
+function deleteCustomEvent(id) {
+  if (confirm('이 일정을 삭제하시겠습니까?')) {
+    if (!State.customEvents) return;
+    State.customEvents = State.customEvents.filter(e => e.id !== id);
+    saveState();
+    renderPage(State.currentPage);
+    showToast('일정이 삭제되었습니다.', '🗑️');
+  }
+}
+
 
 // ─── Keyboard shortcut ───
 document.addEventListener('keydown', (e) => {
